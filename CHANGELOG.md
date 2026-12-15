@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 — 2026-12-15
+
+- Made the rendered vlog the default deliverable. The skill passes the shot plan to a connected video model and waits for a finished video.
+- Added an optional, public fal/Kling runner with native audio, a resumable queue receipt, and MP4 duration and track checks.
+- Kept prompt-only output for explicit requests and added render workflow scenarios and offline tests. Live video and audio quality remain untested.
+
 ## 0.1.0 — 2026-12-15
 
 - Added the portable Agent Skills entry point for an 8–15 second single-photo vlog prompt with shot timing, continuity anchors, camera directions, music, and scene sounds.

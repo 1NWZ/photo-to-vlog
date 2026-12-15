@@ -4,9 +4,9 @@
 
 **One photo. A whole little story.**
 
-Upload one photo to get a ready-to-paste prompt for an **8–15 second vlog**. The skill starts on your photo, develops a short story over 3–6 shots, and directs the camera, transitions, background music, and scene sounds. It works with portraits, travel, pets, food, daily scenes, and landscapes.
+Upload one photo to generate an **8–15 second vlog video**. The skill uses your photo as the first frame, plans a short story over 3–6 shots, and calls a connected video model to render transitions, background music, and scene sounds. It works with portraits, travel, pets, food, daily scenes, and landscapes.
 
-**v0.1.0 status** — Video generation, first-frame fidelity, subject consistency, and audio quality have yet to be tested on a video model. The repository ships text instructions and examples. A separate image-to-video model renders the clip.
+**v0.2.0 status** — Video is now the default deliverable. The fal runner has offline tests. Live model rendering, first-frame fidelity, subject consistency, and music quality remain untested.
 
 ## Install
 
@@ -19,17 +19,15 @@ mkdir -p .agents/skills
 git clone https://github.com/1NWZ/photo-to-vlog.git .agents/skills/photo-to-vlog
 ```
 
-Open a chat for that project, attach one photo, and ask for a short vlog prompt. In Codex clients with explicit invocation, you can enter `$photo-to-vlog`. You can also supply a duration, aspect ratio, mood, or target model. The default is 12 seconds.
+Connect an image-to-video tool with audio support in that host. The skill can also use the bundled [fal runner](references/rendering.md) after you opt in to that backend. The runner uses a public API and requires FFmpeg's `ffprobe`, Python, and a fal key in the runtime.
 
-If your assistant can see images and does not load Agent Skills, you can provide [SKILL.md](SKILL.md) as instructions with your photo and share the linked references as needed.
+If you installed the previous version with the Git command above, run `git -C .agents/skills/photo-to-vlog pull --ff-only` in the project. For a manually copied installation, refresh the entire skill directory, including the new `scripts/` folder.
 
-## Use the prompt
+## Generate a vlog
 
-1. Attach the same photo to your video model and choose its first-frame control if available.
-2. Paste the prompt and set the duration and aspect ratio in the model's controls where supported.
-3. If the model outputs silent video, use the prompt's music and sound cues in an editor.
+Open a chat for the configured project and attach a photo. Where explicit invocation is supported, enter `$photo-to-vlog` and ask it to generate the video. The default is 12 seconds. You can specify a duration, aspect ratio, mood, or model. The chat returns the rendered video as an attachment, preview, or playable result link, depending on the host. If you only want the text, ask for the prompt explicitly.
 
-The [examples](examples/) show a winter walk, a quiet pet moment, and a tabletop food vlog. The [evals](evals/) include 12 fictional scenarios, expected prompt behavior, and a separate checklist for future video tests. The repository contains original text and uses no private assets, credentials, or proprietary API integrations.
+The [examples](examples/) show model inputs for a winter walk, a quiet pet moment, and a tabletop food vlog. The [evals](evals/) cover 12 fictional scenes, render workflow scenarios, and a separate checklist for live video tests. The repository contains original instructions and code, with no company-internal assets, credentials, or private interfaces.
 
 ## Project files
 
@@ -37,6 +35,7 @@ The [examples](examples/) show a winter walk, a quiet pet moment, and a tabletop
 | --- | --- |
 | [SKILL.md](SKILL.md) | Skill metadata, workflow, and output instructions |
 | [references/](references/) | Storytelling, camera work, visual styles, sound design, and prompt formatting |
+| [scripts/render_fal.py](scripts/render_fal.py) | Optional public fal renderer, job resumption, and MP4 verification |
 | [examples/](examples/) | Annotated fictional inputs and complete sample prompts |
 | [evals/](evals/) | Test cases and instructions for reviewing prompts and rendered videos |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
