@@ -1,9 +1,9 @@
 ---
 name: photo-to-vlog
-description: Generate and deliver an 8–15 second multi-shot vlog video with background music and scene sounds from a single uploaded photo. Use for direct photo-to-video vlog generation (单图 Vlog、照片生成视频、直接出片). Also supports a storyboard or model prompt when explicitly requested.
+description: Generate and deliver a 5–8 second multi-shot vlog video with background music and scene sounds from a single uploaded photo. Use for direct photo-to-video vlog generation (单图 Vlog、照片生成视频、直接出片). Also supports a storyboard or model prompt when explicitly requested.
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Photo to Vlog
@@ -25,8 +25,8 @@ When invoked with one readable photo, generate a short vlog and return the finis
 
 ## 3. Plan one short sequence
 
-- Default to **12 seconds**. Honor requested durations within **8–15 seconds**. If the user asks for a duration outside this range, use the nearest endpoint and mention the adjustment. When a named model offers fixed lengths, use a supported option inside the range if the user allows flexibility. For an exact duration, assemble and trim authorized segments when possible. If the host cannot produce the requested duration, report the limitation and ask whether a feasible length works.
-- Write **3–6** shots with contiguous timestamps from zero to the duration. For 8–9 seconds, prefer three shots. For 10–12 seconds, use three to five. Reserve six for long enough, simple beats. Give each shot one dominant action and enough screen time to read it.
+- Default to **6 seconds**. Honor requested durations within **5–8 seconds**. If the user asks for a duration outside this range, use the nearest endpoint and mention the adjustment. When a named model offers fixed lengths, use a supported option inside the range if the user allows flexibility. For an exact duration, prefer one longer generation and trim it if supported. Assemble authorized segments when needed. If the host cannot produce the requested duration, report the limitation and ask whether a feasible length works.
+- Write **3–4** shots with contiguous timestamps from zero to the duration. Use three shots by default. Use a fourth in a 7–8 second clip when a brief cutaway or change of viewpoint adds something to the story. Give each shot one dominant action and enough screen time to read it.
 - Build an opening, a development beat, and a visible ending. Change scale or point of view when the viewer learns something new. Use a close detail, environmental cutaway, or brief POV where it serves the story. Choose cuts, matching action, or lens occlusion based on what moves through the frame. One motivated transition is often enough.
 - Keep camera motion coherent with the action. Describe the position and motion without stacking conflicting movements. Match the photo's palette and lighting, then apply any user-directed finish consistently. CCD texture, fisheye, and handheld footage are options driven by the image or brief.
 

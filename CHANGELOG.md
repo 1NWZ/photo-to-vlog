@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-12-15
+
+- Shortened the default vlog to 6 seconds and the supported range to 5–8 seconds.
+- Updated shot pacing, the optional fal runner, examples, and evaluation cases for the shorter clips. Live video and audio quality remain untested.
+
 ## 0.2.0 — 2026-12-15
 
 - Made the rendered vlog the default deliverable. The skill passes the shot plan to a connected video model and waits for a finished video.

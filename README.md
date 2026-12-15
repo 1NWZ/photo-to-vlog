@@ -4,9 +4,9 @@
 
 **One photo. A whole little story.**
 
-Upload one photo to generate an **8–15 second vlog video**. The skill uses your photo as the first frame, plans a short story over 3–6 shots, and calls a connected video model to render transitions, background music, and scene sounds. It works with portraits, travel, pets, food, daily scenes, and landscapes.
+Upload one photo to generate a **5–8 second vlog video**. The skill uses your photo as the first frame, plans a short story over 3–4 shots, and calls a connected video model to render transitions, background music, and scene sounds. It works with portraits, travel, pets, food, daily scenes, and landscapes.
 
-**v0.2.0 status** — Video is now the default deliverable. The fal runner has offline tests. Live model rendering, first-frame fidelity, subject consistency, and music quality remain untested.
+**v0.3.0 status** — The default video duration is 6 seconds. The fal runner has offline tests. Live model rendering, first-frame fidelity, subject consistency, and music quality remain untested.
 
 ## Install
 
@@ -25,7 +25,7 @@ If you installed the previous version with the Git command above, run `git -C .a
 
 ## Generate a vlog
 
-Open a chat for the configured project and attach a photo. Where explicit invocation is supported, enter `$photo-to-vlog` and ask it to generate the video. The default is 12 seconds. You can specify a duration, aspect ratio, mood, or model. The chat returns the rendered video as an attachment, preview, or playable result link, depending on the host. If you only want the text, ask for the prompt explicitly.
+Open a chat for the configured project and attach a photo. Where explicit invocation is supported, enter `$photo-to-vlog` and ask it to generate the video. The default is 6 seconds. You can specify a duration from 5 to 8 seconds, an aspect ratio, a mood, or a model. The chat returns the rendered video as an attachment, preview, or playable result link, depending on the host. If you only want the text, ask for the prompt explicitly.
 
 The [examples](examples/) show model inputs for a winter walk, a quiet pet moment, and a tabletop food vlog. The [evals](evals/) cover 12 fictional scenes, render workflow scenarios, and a separate checklist for live video tests. The repository contains original instructions and code, with no company-internal assets, credentials, or private interfaces.
 
