@@ -53,12 +53,12 @@ def build_payload(image, plan):
     seconds = plan.get("duration_seconds")
     shots = plan.get("shots")
     audio = plan.get("audio")
-    if type(seconds) is not int or not 8 <= seconds <= 15:
-        raise ValueError("duration_seconds must be an integer from 8 to 15.")
+    if type(seconds) is not int or not 5 <= seconds <= 8:
+        raise ValueError("duration_seconds must be an integer from 5 to 8.")
     if audio not in ("music", "ambient", "mute"):
         raise ValueError("audio must be music, ambient, or mute.")
-    if not isinstance(shots, list) or not 3 <= len(shots) <= 6:
-        raise ValueError("The render plan must contain 3–6 shots.")
+    if not isinstance(shots, list) or not 3 <= len(shots) <= 4:
+        raise ValueError("The render plan must contain 3–4 shots.")
 
     multi_prompt = []
     for shot in shots:
