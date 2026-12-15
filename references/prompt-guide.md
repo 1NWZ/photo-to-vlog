@@ -1,6 +1,6 @@
 # Prompt guide
 
-Use concrete prose the model can stage. Each shot should communicate camera placement, motion, the physical action, and the visual result of the action. Replace labels such as “cinematic magic” with observable details such as “diffuse blue window light,” “a slow sideways drift,” or “a gloved hand fills the frame before the cut.”
+Use concrete prose the model can stage. Build it as an input to generation, or as a copy-ready block when the user explicitly requests the prompt. Each shot should communicate camera placement, motion, the physical action, and the visual result of the action. Replace labels such as “cinematic magic” with observable details such as “diffuse blue window light,” “a slow sideways drift,” or “a gloved hand fills the frame before the cut.”
 
 ```text
 Create a [duration]-second image-to-video vlog. Use the uploaded photo as the first frame. Preserve [visible continuity anchors] across every shot.
