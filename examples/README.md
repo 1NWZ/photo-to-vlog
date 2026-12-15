@@ -1,6 +1,6 @@
 # Example prompts
 
-These examples use original fictional photo descriptions. They show the expected response format for a real single-photo upload. Video and audio have yet to be rendered from these prompts.
+These examples use original fictional photo descriptions. They show the text passed to a video model and the output format for an explicit prompt-only request. The default workflow returns the rendered video. Video and audio have yet to be rendered from these prompts.
 
 | Example | Duration | Focus |
 | --- | --- | --- |
