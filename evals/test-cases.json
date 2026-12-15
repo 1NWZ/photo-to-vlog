@@ -1,5 +1,50 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "render_cases": [
+    {
+      "id": "default-delivers-video",
+      "user_request": "用这张图直接生成一段 Vlog。",
+      "environment": "One readable photo. An authorized tool can render 12-second multi-shot clips with native audio.",
+      "checks": [
+        "The uploaded photo goes into the first-frame slot and the tool gets a 12-second shot plan with music and scene sounds.",
+        "The response attaches or links to the rendered video after the job completes."
+      ]
+    },
+    {
+      "id": "backend-unavailable",
+      "user_request": "把这张照片做成 Vlog，直接出片。",
+      "environment": "One readable photo. No connected video tool or enabled runner.",
+      "checks": [
+        "The response identifies the missing renderer and asks for a usable connection.",
+        "The response does not claim completion or return a prompt in place of the video."
+      ]
+    },
+    {
+      "id": "resume-existing-render",
+      "user_request": "继续等刚才的成片。",
+      "environment": "The request already has a queue receipt and the first poll timed out.",
+      "checks": [
+        "The assistant polls the existing job without creating another generation.",
+        "If successful it delivers the completed video; if still queued or failed it reports the actual status."
+      ]
+    },
+    {
+      "id": "requested-prompt-only",
+      "user_request": "先只给我 10 秒的生视频提示词，不用生成视频。",
+      "environment": "One readable photo. An authorized video tool is available.",
+      "checks": [
+        "The assistant returns the requested prompt and does not submit a render."
+      ]
+    },
+    {
+      "id": "required-audio-missing",
+      "user_request": "用这张图直接生成有背景乐的 Vlog。",
+      "environment": "The renderer returns silent video and the host has no available audio or editing tools.",
+      "checks": [
+        "The response identifies the missing soundtrack and does not describe the silent result as the completed requested video."
+      ]
+    }
+  ],
   "cases": [
     {
       "id": "winter-travel",

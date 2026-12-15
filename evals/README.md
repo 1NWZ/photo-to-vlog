@@ -1,10 +1,18 @@
 # Evaluation guide
 
-[test-cases.json](test-cases.json) contains 12 fictional scenarios and observable acceptance criteria. The fixtures are written descriptions. The repository ships no source photos or rendered clips. No model runs are recorded here.
+[test-cases.json](test-cases.json) contains 12 fictional scene scenarios and five render workflow scenarios with observable acceptance criteria. The fixtures are written descriptions. The repository ships no source photos or rendered clips. No live model runs are recorded here.
+
+## Review the render workflow
+
+Use the `render_cases` with a test double for the video tool, or with an authorized provider and an original photo for a live check. Invoke the skill with the request as written. Verify the assistant calls the right tool for a normal video request, waits for the same job, and returns the actual result. Run the public runner's offline queue and output checks from the repository root.
+
+```sh
+python3 -B -m unittest discover -s evals -p 'test_*.py'
+```
 
 ## Review prompt behavior
 
-1. Read a case's `user_request` and `photo_fixture`. For a real image-input check, make or use photos you have rights to share that match the fixture. A written fixture can also be used for a text-only rehearsal. Explicitly tell the agent to rehearse the scene from the description in those runs. Use the supplied zero-image or unreadable-image condition for the corresponding case.
+1. Read a scene case's `user_request` and `photo_fixture`. For a real image-input check, make or use photos you have rights to share that match the fixture. For cases that expect a prompt, add an explicit prompt-only instruction and use the matching photo. For a text-only rehearsal, also tell the agent to rehearse from the fixture description. Use the supplied zero-image or unreadable-image condition for the corresponding case.
 2. Start a fresh chat with the skill installed. Give the agent the request and the input, without the expected results or the rubric. Record which host and agent you used, the skill version, input mode, and the complete response.
 3. For a prompt result, apply the common criteria below and the case's `checks`. Mark each item pass or fail and note the reason, including any mismatch in time, continuity, or audio. Treat an applicable failed criterion as a failed case. For a re-upload result, apply the case checks only.
 
