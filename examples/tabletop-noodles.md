@@ -1,17 +1,16 @@
 # A bowl at the window
 
-The fictional photo shows a steaming bowl of noodles in a blue ceramic bowl on a dark wood table, with chopsticks resting to the right in side light. The user wants ten seconds and says the target model renders silent video.
+The fictional photo shows a steaming bowl of noodles in a blue ceramic bowl on a dark wood table, with chopsticks already lifting one strand of noodles in side light. The user wants five seconds and says the target model renders silent video.
 
 ```text
-Create a 10-second image-to-video food vlog from the uploaded first frame. Preserve the blue glaze, dark table, right-side chopstick placement at the start, and soft window light across the sequence.
+Create a 5-second image-to-video food vlog from the uploaded first frame. Preserve the blue glaze, dark table, lift angle of the chopsticks, and soft window light across the sequence.
 
-0–2.5 s: Start at the photo's framing. Keep the camera steady while a first wisp of steam rises through the window light.
-2.5–5.5 s: Cut to a close overhead angle as one hand lifts the chopsticks and picks up a small strand of noodles from the same bowl.
-5.5–8 s: Match the motion in a side close-up. Keep the chopsticks steady as a single drop falls back, sending one ripple across the broth.
-8–10 s: Return to the original side of the table and settle on the blue rim while the last wisp of steam drifts upward.
+0–1 s: Start at the photo's framing as steam curls past the strand already held in the chopsticks.
+1–3 s: Cut to a low side close-up. The chopsticks shift slightly as a bead of broth gathers at the noodle tip and drops.
+3–5 s: Cut on the impact to an overhead detail of the same bowl. Hold as a single ripple reaches the blue rim.
 
 Picture: Warm side light, subdued contrast, and visible glaze texture with minimal camera movement.
-Audio direction: A low original vibraphone and brush percussion bed. Bring out a soft wooden click at 3 s and the drop at 7 s. Let room tone carry the last beat.
+Audio direction: A low original vibraphone and brush percussion bed. Bring out a soft wooden click at 1.5 s and a gentle drop at 3 s. Let room tone carry the last beat.
 ```
 
-**Edit note** — Generate the picture with the image-to-video model and add the instrumental bed and the 3 s and 7 s cues in an editor. Fade the bed by 9.5 s, keeping the last half-second for room tone.
+**Edit note** — Generate the picture with the image-to-video model and add the instrumental bed and the 1.5 s and 3 s cues in an editor. Fade the bed by 4.5 s, keeping the last half-second for room tone.
