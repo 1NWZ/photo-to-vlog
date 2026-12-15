@@ -10,16 +10,16 @@ This route requires Python 3.9+, `ffprobe` from FFmpeg, network access to fal an
 
 ### Input and launch
 
-Write a private JSON plan with the following shape. Fill its prompts from the uploaded photo. Use integer seconds for shot durations, and include continuity anchors and the applicable audio direction in the shot text. The running times start at zero and follow from the individual shot lengths.
+Write a private JSON plan with the following shape. Choose a total duration from 5 to 8 seconds, with 6 seconds as the default. Use integer seconds for the 3–4 shots, and include continuity anchors and the applicable audio direction in the shot text. The running times start at zero and follow from the individual shot lengths.
 
 ```json
 {
-  "duration_seconds": 8,
+  "duration_seconds": 6,
   "audio": "music",
   "shots": [
     {"duration_seconds": 2, "prompt": "Open on the uploaded frame. The orange tabby with a white bib flicks an ear. Start a sparse felt-piano bed and a low linen rustle."},
-    {"duration_seconds": 3, "prompt": "Low close-up of the same tabby's striped paw stepping into the warm sun patch. Keep the piano low and emphasize the soft paw contact."},
-    {"duration_seconds": 3, "prompt": "Return to the bright side of the tabby's white bib and relaxed face for a slow blink. Let the piano resolve into quiet room tone."}
+    {"duration_seconds": 2, "prompt": "Low close-up of the same tabby's striped paw stepping into the warm sun patch. Keep the piano low and emphasize the soft paw contact."},
+    {"duration_seconds": 2, "prompt": "Return to the bright side of the tabby's white bib and relaxed face for a slow blink. Let the piano resolve into quiet room tone."}
   ]
 }
 ```

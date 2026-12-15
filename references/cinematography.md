@@ -4,9 +4,9 @@
 
 | Duration | Starting allocation | Example progression |
 | --- | --- | --- |
-| 8 seconds | 0–2, 2–5, 5–8 | Source opens, action in detail, held payoff |
-| 12 seconds | 0–3, 3–6, 6–9, 9–12 | Source opens, follow, related cutaway, return |
-| 15 seconds | 0–3, 3–6, 6–9, 9–12, 12–15 | Source opens, moves, reveals detail, follows response, settles |
+| 5 seconds | 0–1, 1–3, 3–5 | Source opens, one small action, held payoff |
+| 6 seconds | 0–2, 2–4, 4–6 | Source opens, action in detail, held payoff |
+| 8 seconds | 0–2, 2–4, 4–6, 6–8 | Source opens, follow, related cutaway, return |
 
 Adjust the allocation so every shot can convey its action. Let the final beat remain visible long enough to read. If a model accepts multiple clips but struggles with internal cuts, place the opening photo in the first clip, preserve the same continuity anchors across segments, and use a compatible last frame as a guide when the model supports it.
 

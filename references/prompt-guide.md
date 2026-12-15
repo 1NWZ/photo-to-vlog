@@ -6,7 +6,7 @@ Use concrete prose the model can stage. Build it as an input to generation, or a
 Create a [duration]-second image-to-video vlog. Use the uploaded photo as the first frame. Preserve [visible continuity anchors] across every shot.
 
 [start]–[end] s: [Framing and camera behavior]. [Action that leads into the next shot].
-[…repeat for 3–6 contiguous shots, ending at the requested duration…]
+[…repeat for 3–4 contiguous shots, ending at the requested duration…]
 
 Picture: [Lighting, palette, texture, and aspect ratio if requested].
 Audio: [Original instrumental bed and pulse]. [Timed scene sounds and how they sit against the music]. [Ending].
