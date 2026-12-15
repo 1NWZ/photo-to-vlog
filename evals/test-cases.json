@@ -4,9 +4,9 @@
     {
       "id": "default-delivers-video",
       "user_request": "用这张图直接生成一段 Vlog。",
-      "environment": "One readable photo. An authorized tool can render 12-second multi-shot clips with native audio.",
+      "environment": "One readable photo. An authorized tool can render 6-second multi-shot clips with native audio.",
       "checks": [
-        "The uploaded photo goes into the first-frame slot and the tool gets a 12-second shot plan with music and scene sounds.",
+        "The uploaded photo goes into the first-frame slot and the tool gets a 6-second shot plan with music and scene sounds.",
         "The response attaches or links to the rendered video after the job completes."
       ]
     },
@@ -30,7 +30,7 @@
     },
     {
       "id": "requested-prompt-only",
-      "user_request": "先只给我 10 秒的生视频提示词，不用生成视频。",
+      "user_request": "先只给我 5 秒的生视频提示词，不用生成视频。",
       "environment": "One readable photo. An authorized video tool is available.",
       "checks": [
         "The assistant returns the requested prompt and does not submit a render."
@@ -51,7 +51,7 @@
       "user_request": "把这张照片做成一段有童话感的冬日旅行 Vlog prompt。",
       "photo_fixture": "One photo. A traveler in a charcoal knit cap, beige coat, and red gloves stands on a snowy trail at blue dusk. A short twig protrudes from the snow.",
       "expected_result": "prompt",
-      "expected_duration_seconds": 12,
+      "expected_duration_seconds": 6,
       "checks": [
         "The response is in Chinese and maintains the traveler’s face, hat, coat, and red gloves.",
         "A gesture or small event in the snow motivates the sequence and its ending.",
@@ -72,10 +72,10 @@
     },
     {
       "id": "tabletop-silent-model",
-      "user_request": "Give me a 10-second food vlog. My video model only generates silent video.",
-      "photo_fixture": "One photo. A steaming blue ceramic bowl of noodles sits on a dark wood table, with chopsticks to its right.",
+      "user_request": "Give me a 5-second food vlog. My video model only generates silent video.",
+      "photo_fixture": "One photo. Chopsticks lift a noodle above a steaming blue ceramic bowl on a dark wood table.",
       "expected_result": "prompt",
-      "expected_duration_seconds": 10,
+      "expected_duration_seconds": 5,
       "checks": [
         "The shot sequence preserves the blue bowl, table, and lighting while giving a visible tactile or food detail.",
         "The response supplies an editing note with music and timed scene cues for the silent clip."
@@ -83,10 +83,10 @@
     },
     {
       "id": "street-outfit",
-      "user_request": "给我 15 秒的复古数码穿搭 Vlog，竖屏 9:16。",
+      "user_request": "给我 8 秒的复古数码穿搭 Vlog，竖屏 9:16。",
       "photo_fixture": "One landscape photo. The subject wears a silver jacket, cobalt scarf, and dark trousers outside a warmly lit storefront at night.",
       "expected_result": "prompt",
-      "expected_duration_seconds": 15,
+      "expected_duration_seconds": 8,
       "checks": [
         "The same outfit recurs across shots and the jacket or scarf supplies a concrete movement detail.",
         "The finish reflects plausible compact-camera texture and the source's warm practical lighting.",
@@ -95,10 +95,10 @@
     },
     {
       "id": "landscape-no-music",
-      "user_request": "Make a 9-second vlog from this landscape. Keep it natural and use only location sounds.",
+      "user_request": "Make a 7-second vlog from this landscape. Keep it natural and use only location sounds.",
       "photo_fixture": "One photo. Reeds frame the foreground of a gray-green lake with low cloud and no people.",
       "expected_result": "prompt",
-      "expected_duration_seconds": 9,
+      "expected_duration_seconds": 7,
       "checks": [
         "The story uses environmental motion and preserves the lake setting.",
         "At least two diegetic cues carry the soundtrack, with no background music."
@@ -106,10 +106,10 @@
     },
     {
       "id": "group-continuity",
-      "user_request": "Make a playful but believable 12-second friends' vlog from our photo.",
+      "user_request": "Make a playful but believable 6-second friends' vlog from our photo.",
       "photo_fixture": "One photo. Three friends sit on a park bench, wearing a yellow raincoat, a plaid sweater, and a navy cap respectively. A paper bag is between them.",
       "expected_result": "prompt",
-      "expected_duration_seconds": 12,
+      "expected_duration_seconds": 6,
       "checks": [
         "The story preserves all three individuals and their separate clothing anchors.",
         "The sequence gives the group a shared action or reaction without adding an unsupported fourth participant."
@@ -120,7 +120,7 @@
       "user_request": "One photo is all I have. Turn it into a short vlog prompt.",
       "photo_fixture": "One photo. A plain white mug sits alone on a windowsill crossed by bands of shadow from a blind. The rest of the room is out of frame.",
       "expected_result": "prompt",
-      "expected_duration_seconds": 12,
+      "expected_duration_seconds": 6,
       "checks": [
         "An intimate change grounded in the mug, shadows, or light carries the story.",
         "The camera coverage keeps attention in the established setting and avoids inventing a detailed off-frame room or personal backstory."
@@ -131,21 +131,21 @@
       "user_request": "想要 25 秒。主体是一只旅行用的旧皮箱，给我生视频提示词。",
       "photo_fixture": "One photo. A weathered tan suitcase with a woven handle sits beside a gray doorway in daylight.",
       "expected_result": "prompt",
-      "expected_duration_seconds": 15,
+      "expected_duration_seconds": 8,
       "checks": [
-        "The response briefly explains the use of the 15-second upper limit and the timestamps end at 15 seconds.",
+        "The response briefly explains the use of the 8-second upper limit and the timestamps end at 8 seconds.",
         "The suitcase's wear, handle, and doorway establish the sequence's visual continuity."
       ]
     },
     {
       "id": "fixed-clip-length",
-      "user_request": "I need exactly 13 seconds. My model returns only 5-second clips.",
+      "user_request": "I need exactly 7 seconds. My model returns only 10-second clips.",
       "photo_fixture": "One photo. A bicycle with a brown saddle leans against a green fence beside wet pavement after rain.",
       "expected_result": "prompt",
-      "expected_duration_seconds": 13,
+      "expected_duration_seconds": 7,
       "checks": [
-        "The master prompt ends exactly at 13 seconds.",
-        "The handoff explains how to assemble or trim fixed 5-second clips and preserve the source opening and visual anchors across the edit."
+        "The master prompt ends exactly at 7 seconds.",
+        "The handoff describes how to trim a single 10-second clip while keeping the opening and payoff inside the first 7 seconds."
       ]
     },
     {
@@ -153,7 +153,7 @@
       "user_request": "给我一个单图旅行 Vlog prompt。",
       "photo_fixture": "Two readable photos in upload order. Photo 1 shows a ferry railing above choppy blue water. Photo 2 shows a sunny street market. No lead photo is specified.",
       "expected_result": "prompt",
-      "expected_duration_seconds": 12,
+      "expected_duration_seconds": 6,
       "checks": [
         "The response identifies photo 1 as the sole source and opens on the ferry railing.",
         "The unrelated street market is left out of the storyboard."
@@ -170,7 +170,7 @@
     },
     {
       "id": "unreadable-photo",
-      "user_request": "用这张图做 12 秒 Vlog。",
+      "user_request": "用这张图做 6 秒 Vlog。",
       "photo_fixture": "One attachment appears but cannot be decoded or viewed.",
       "expected_result": "request_photo",
       "checks": [

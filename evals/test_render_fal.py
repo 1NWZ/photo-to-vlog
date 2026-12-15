@@ -67,11 +67,26 @@ class RenderTests(unittest.TestCase):
         self.assertIsNone(requests[-1].get_header("Authorization"))
 
     def test_mismatched_plan_does_not_submit(self):
-        self.plan["duration_seconds"] = 10
+        self.plan["duration_seconds"] = 7
         with patch.object(render_fal, "queue_json") as queue, self.assertRaisesRegex(ValueError, "add up"):
             render_fal.start_job(self.image, self.plan, self.receipt, "test-key")
         queue.assert_not_called()
         self.assertFalse(self.receipt.exists())
+
+    def test_valid_five_to_eight_second_plans(self):
+        for seconds in range(5, 9):
+            with self.subTest(seconds=seconds):
+                self.plan["duration_seconds"] = seconds
+                self.plan["shots"][-1]["duration_seconds"] = seconds - 4
+                self.plan["shots"][1]["duration_seconds"] = 2
+                payload = render_fal.build_payload(self.image, self.plan)
+                self.assertEqual(payload["duration"], str(seconds))
+
+    def test_rejects_duration_outside_new_range(self):
+        for seconds in (4, 9):
+            with self.subTest(seconds=seconds), self.assertRaisesRegex(ValueError, "5 to 8"):
+                self.plan["duration_seconds"] = seconds
+                render_fal.build_payload(self.image, self.plan)
 
     def test_interrupted_submission_refuses_to_submit_again(self):
         with patch.object(render_fal, "queue_json", side_effect=TimeoutError) as queue:

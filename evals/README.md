@@ -21,7 +21,7 @@ python3 -B -m unittest discover -s evals -p 'test_*.py'
 | Criterion | Pass condition |
 | --- | --- |
 | First frame | The prompt explicitly anchors the opening frame to the selected source. In a text-only rehearsal it identifies the described photo as the intended first-frame reference. |
-| Timing | The requested target length or documented default is 8–15 seconds. There are 3–6 positive-length, contiguous shots from 0 s to the exact target. |
+| Timing | The requested target length is 5–8 seconds, with 6 seconds by default. There are 3–4 positive-length, contiguous shots from 0 s to the exact target. |
 | Story | Each shot has one readable main action or change. At least two shots use meaningfully different framing, viewpoints, or coverage and the sequence ends on a visible payoff. |
 | Continuity | The output carries salient visible anchors across shots and builds additions plausibly from the fixture. |
 | Audio | The prompt directs a background instrumental bed and at least two action-linked scene sounds with a clear mix and ending. Follow explicit quiet, no-music, or mute requests as specified in the case. |
